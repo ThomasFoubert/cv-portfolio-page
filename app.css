@@ -26,7 +26,7 @@ h1,h2,.titre{font-family:var(--titres)}
 .cibles::-webkit-scrollbar{display:none}
 .cibles button{flex:none;border:1px solid var(--ligne);background:#fff;color:var(--encre);border-radius:999px;padding:6px 13px;font:600 13px var(--corps);cursor:pointer}
 .cibles button[aria-selected=true]{background:var(--pervenche);border-color:var(--pervenche);color:#fff}
-.pdf{border:0;background:var(--encre);color:#fff;border-radius:999px;padding:8px 16px;font:600 13px var(--corps);cursor:pointer}
+.pdf{border:0;background:var(--pervenche);color:#fff;border-radius:999px;padding:8px 16px;font:600 13px var(--corps);cursor:pointer}
 
 .cv{max-width:980px;margin:0 auto;padding:48px 40px 56px}
 .attente,.vide{color:var(--ardoise);text-align:center;padding:40px 0}
@@ -58,7 +58,7 @@ h2{margin:30px 0 14px;font-size:22px;font-weight:600;color:var(--pervenche);line
 .liens li{margin:0 0 6px;font-size:14px;overflow-wrap:anywhere}
 .pied{margin-top:30px;color:var(--ardoise);font-size:12px;text-align:center}
 
-@media (max-width:760px){.grille{grid-template-columns:1fr}}
+@media (max-width:760px){.grille{grid-template-columns:1fr}.item .l1{display:block}.item .l1 .quand{display:block;margin-top:2px}}
 @media (max-width:600px){
   .cv{padding:30px 20px 48px}
   .tete h1{font-size:36px}.tete .titre{font-size:18px}
