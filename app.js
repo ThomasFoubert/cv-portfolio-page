@@ -138,57 +138,45 @@
     barre.hidden = liste.length < 2 && !S.demo;
 
     var h = [];
-    h.push('<span class="trait t1"></span><span class="trait t2"></span><span class="trait t3"></span><span class="trait t4"></span>');
     h.push('<header class="tete"><h1>' + esc(nom || "CV") + "</h1>");
     if (titre) h.push('<p class="titre">' + esc(titre) + "</p>");
     if (accroche) h.push('<p class="accroche">' + esc(accroche) + "</p>");
-    var coord = [];
-    if (id.ville) coord.push("<span>📍 " + esc(id.ville) + "</span>");
-    var li = lienSur(id.linkedin);
-    if (li) coord.push('<a href="' + esc(li) + '" rel="noopener" target="_blank">LinkedIn</a>');
-    var pf = lienSur(id.portfolio);
-    if (pf) coord.push('<a href="' + esc(pf) + '" rel="noopener" target="_blank">' + esc(pf.replace(/^https:\/\//, "").replace(/\/$/, "")) + "</a>");
-    if (coord.length) h.push('<div class="coord">' + coord.join("") + "</div>");
-    h.push("</header>");
+    h.push('<span class="trait"></span></header>');
 
     var exps = choisir(d.experiences);
     var reals = choisir(d.realisations);
-    var pro = exps.filter(function (e) { return !/associ|b[ée]n[ée]vol/i.test(e.type || ""); });
-    var asso = exps.filter(function (e) { return /associ|b[ée]n[ée]vol/i.test(e.type || ""); });
     var rattachees = {};
     exps.forEach(function (e) { rattachees[e.id] = true; });
 
-    var droite = [], gauche = [];
-    if (pro.length) droite.push("<h2>Expériences professionnelles</h2>" + pro.map(function (e) { return exp(e, reals); }).join(""));
-    if (asso.length) droite.push("<h2>Engagements associatifs</h2>" + asso.map(function (e) { return exp(e, reals); }).join(""));
-
+    // Colonne principale (2/3) : Expériences, Réalisations
+    var principale = [], laterale = [];
+    if (exps.length) principale.push("<h2>Expériences</h2>" + exps.map(function (e) { return exp(e, reals); }).join(""));
     var libres = reals.filter(function (r) { return !rattachees[r.exp_id]; });
-    if (libres.length) droite.push("<h2>Réalisations</h2><ul class=\"faits\">" + libres.map(fait).join("") + "</ul>");
+    if (libres.length) principale.push('<h2>Réalisations</h2><ul class="faits">' + libres.map(fait).join("") + "</ul>");
+
+    // Colonne latérale (1/3) : Compétences, Formation, Liens
+    var comps = choisir(d.competences);
+    if (comps.length) laterale.push('<h2>Compétences</h2><ul class="pastilles">' + comps.map(function (c) {
+      return "<li>" + esc(c.competence) + (c.niveau ? " · " + esc(c.niveau) : "") + "</li>";
+    }).join("") + "</ul>");
 
     var forms = choisir(d.formations);
-    if (forms.length) gauche.push("<h2>Formation</h2>" + forms.map(function (f) {
-      return '<div class="item"><h3>' + esc(f.diplome) + "</h3>" +
-        ((f.niveau || f.etablissement) ? '<div class="niv">' + esc([f.niveau, f.etablissement].filter(Boolean).join(" | ")) + "</div>" : "") +
+    if (forms.length) laterale.push("<h2>Formation</h2>" + forms.map(function (f) {
+      return '<div class="form"><h3>' + esc(f.diplome) + "</h3>" +
+        ((f.niveau || f.etablissement) ? '<div class="ou">' + esc([f.niveau, f.etablissement].filter(Boolean).join(" · ")) + "</div>" : "") +
         (f.description ? "<p>" + esc(f.description) + "</p>" : "") +
         '<span class="quand">' + esc(periode(f)) + "</span></div>";
     }).join(""));
 
-    var comps = choisir(d.competences);
-    if (comps.length) {
-      var groupes = [], parCat = {};
-      comps.forEach(function (c) {
-        var k = c.categorie || "Compétences";
-        if (!parCat[k]) { parCat[k] = []; groupes.push(k); }
-        parCat[k].push(c);
-      });
-      gauche.push('<h2>Compétences clés</h2><ul class="nuage">' + groupes.map(function (k) {
-        return (groupes.length > 1 ? '<li class="cat">' + esc(k) + "</li>" : "") + parCat[k].map(function (c, i) {
-          return '<li class="g' + (i < 2 ? 1 : i < 5 ? 2 : 3) + '">' + esc(c.competence) + (c.niveau ? " · " + esc(c.niveau) : "") + "</li>";
-        }).join("");
-      }).join("") + "</ul>");
-    }
+    var liens = [];
+    if (id.ville) liens.push("<li>" + esc(id.ville) + "</li>");
+    var li = lienSur(id.linkedin);
+    if (li) liens.push('<li><a href="' + esc(li) + '" rel="noopener" target="_blank">' + esc(li.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a></li>");
+    var pf = lienSur(id.portfolio);
+    if (pf) liens.push('<li><a href="' + esc(pf) + '" rel="noopener" target="_blank">' + esc(pf.replace(/^https:\/\//, "").replace(/\/$/, "")) + "</a></li>");
+    if (liens.length) laterale.push('<h2>Liens</h2><ul class="liens">' + liens.join("") + "</ul>");
 
-    if (droite.length || gauche.length) h.push('<div class="grille"><div class="colg">' + gauche.join("") + '</div><div class="cold">' + droite.join("") + "</div></div>");
+    if (principale.length || laterale.length) h.push('<div class="grille"><div class="cold">' + principale.join("") + '</div><div class="colg">' + laterale.join("") + "</div></div>");
     if (!exps.length && !forms.length && !comps.length) h.push('<p class="vide">Rien à afficher pour cette version.</p>');
     h.push('<p class="pied">Version ' + esc(cible.libelle || "générale") + "</p>");
 
@@ -199,12 +187,11 @@
   function exp(e, reals) {
     var siens = reals.filter(function (r) { return r.exp_id === e.id; });
     var asso = /associ|b[ée]n[ée]vol/i.test(e.type || "");
-    return '<div class="item' + (asso ? " asso" : "") + '"><h3>' + esc(e.intitule) + "</h3>" +
-      '<div class="ou">' + esc([e.structure, e.lieu].filter(Boolean).join(" | ")) + "</div>" +
+    return '<div class="item"><div class="l1"><h3>' + esc(e.intitule) + '</h3><span class="quand">' + esc(periode(e)) + "</span></div>" +
+      '<div class="ou">' + esc([e.structure, e.lieu].filter(Boolean).join(" · ")) + (asso ? ' <span class="type">· engagement associatif</span>' : "") + "</div>" +
       (e.description ? "<p>" + esc(e.description) + "</p>" : "") +
       (e.resultat_chiffre ? '<span class="chiffre">' + esc(e.resultat_chiffre) + "</span>" : "") +
-      (siens.length ? '<ul class="faits">' + siens.map(fait).join("") + "</ul>" : "") +
-      '<span class="quand">' + esc(periode(e)) + "</span></div>";
+      (siens.length ? '<ul class="faits">' + siens.map(fait).join("") + "</ul>" : "") + "</div>";
   }
 
   function fait(r) {
