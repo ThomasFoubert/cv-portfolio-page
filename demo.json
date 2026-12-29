@@ -1,0 +1,212 @@
+{
+ "ok": true,
+ "maj": "2026-01-01T00:00:00.000Z",
+ "identite": {
+  "prenom": "Camille",
+  "nom": "Exemple",
+  "ville": "Ville Exemple",
+  "linkedin": "https://www.linkedin.com/in/exemple"
+ },
+ "cibles": [
+  {
+   "code": "tous",
+   "libelle": "Version générale",
+   "titre_affiche": "Coordination d'événements et d'opérations",
+   "accroche": "Je fais tourner des équipes et des plannings, du festival au poste de commandement."
+  },
+  {
+   "code": "evenementiel",
+   "libelle": "Événementiel",
+   "titre_affiche": "Cheffe de projet événementiel",
+   "accroche": "Dix ans d'événements associatifs et professionnels, de la logistique aux bénévoles."
+  },
+  {
+   "code": "crise",
+   "libelle": "Communication de crise",
+   "titre_affiche": "Gestion des aléas et communication de crise",
+   "accroche": "Habituée au temps réel : décider vite, informer juste."
+  },
+  {
+   "code": "politique",
+   "libelle": "Communication politique"
+  },
+  {
+   "code": "office",
+   "libelle": "Office management",
+   "titre_affiche": "Office manager",
+   "accroche": "Organisation, budget et outils : je simplifie la vie d'une équipe."
+  }
+ ],
+ "experiences": [
+  {
+   "id": "E01",
+   "type": "Professionnelle",
+   "intitule": "Coordinatrice des opérations",
+   "structure": "Réseau de transport imaginaire",
+   "lieu": "Ville Exemple",
+   "debut": "01/2026",
+   "description": "Tenue du plan de transport et gestion des aléas en temps réel.",
+   "competences_cles": "Gestion des aléas",
+   "tags_cibles": "crise,office",
+   "ordre": "2"
+  },
+  {
+   "id": "E02",
+   "type": "Associative",
+   "intitule": "Coordinatrice de la vie associative",
+   "structure": "Association Fictive",
+   "lieu": "Ville Exemple",
+   "debut": "09/2022",
+   "description": "Plannings et accueil des bénévoles d'un festival.",
+   "resultat_chiffre": "Plus de 90 bénévoles",
+   "competences_cles": "Coordination",
+   "tags_cibles": "evenementiel,office",
+   "ordre": "1"
+  },
+  {
+   "id": "E03",
+   "type": "Professionnelle",
+   "intitule": "Cheffe de projet événementiel",
+   "structure": "Agence Exemple",
+   "lieu": "Ville Voisine",
+   "debut": "04/2025",
+   "fin": "06/2025",
+   "description": "Conception et organisation d'événements d'entreprise.",
+   "competences_cles": "Gestion de prestataires",
+   "tags_cibles": "evenementiel",
+   "ordre": "3"
+  },
+  {
+   "id": "E04",
+   "type": "Associative",
+   "intitule": "Trésorière",
+   "structure": "Bureau des étudiants fictif",
+   "debut": "06/2020",
+   "fin": "06/2021",
+   "description": "Gestion financière de l'association étudiante.",
+   "resultat_chiffre": "Budget annuel de 20 000 €",
+   "competences_cles": "Budget",
+   "tags_cibles": "evenementiel,office",
+   "ordre": "4"
+  },
+  {
+   "id": "E06",
+   "type": "Associative",
+   "intitule": "Chargée de communication",
+   "structure": "Club de tennis fictif",
+   "debut": "2014",
+   "fin": "2022",
+   "description": "Réseaux sociaux et affiches des tournois.",
+   "competences_cles": "Communication visuelle",
+   "tags_cibles": "politique,evenementiel",
+   "ordre": "6"
+  }
+ ],
+ "realisations": [
+  {
+   "id": "R01",
+   "exp_id": "E02",
+   "titre": "Webapp de gestion des bénévoles",
+   "description": "Plannings personnels sur téléphone et pointage sur place.",
+   "resultat_chiffre": "40 bénévoles en essai",
+   "preuve_lien": "https://benevoles.thomasfoubert.com/#demo",
+   "competences": "Apps Script",
+   "tags_cibles": "evenementiel,office",
+   "ordre": "1"
+  },
+  {
+   "id": "R02",
+   "exp_id": "E01",
+   "titre": "Journée de fortes pluies gérée",
+   "description": "Prise en charge des équipes de ses propres trains pour libérer les collègues.",
+   "competences": "Gestion des aléas",
+   "tags_cibles": "crise",
+   "ordre": "2"
+  },
+  {
+   "id": "R03",
+   "titre": "Opération solidaire pendant le confinement",
+   "description": "Distribution alimentaire organisée avec des bénévoles.",
+   "competences": "Mobilisation",
+   "tags_cibles": "crise,evenementiel,politique",
+   "ordre": "3"
+  }
+ ],
+ "formations": [
+  {
+   "id": "F01",
+   "diplome": "Master Manager de la marque",
+   "etablissement": "École Exemple",
+   "niveau": "Bac+5",
+   "debut": "2021",
+   "fin": "2024",
+   "description": "Projets de groupe en communication et événementiel.",
+   "tags_cibles": "tous",
+   "ordre": "1"
+  },
+  {
+   "id": "F02",
+   "diplome": "DUT Métiers du multimédia et de l'Internet",
+   "etablissement": "IUT Exemple",
+   "niveau": "Bac+2",
+   "debut": "2019",
+   "fin": "2021",
+   "tags_cibles": "tous",
+   "ordre": "2"
+  }
+ ],
+ "competences": [
+  {
+   "id": "C01",
+   "categorie": "Outils",
+   "competence": "Google Workspace",
+   "tags_cibles": "tous",
+   "ordre": "1"
+  },
+  {
+   "id": "C02",
+   "categorie": "Outils",
+   "competence": "Apps Script / conception web",
+   "preuve": "R01",
+   "tags_cibles": "tous",
+   "ordre": "2"
+  },
+  {
+   "id": "C03",
+   "categorie": "Outils",
+   "competence": "Canva",
+   "tags_cibles": "tous",
+   "ordre": "3"
+  },
+  {
+   "id": "C04",
+   "categorie": "Savoir-faire",
+   "competence": "Coordination de bénévoles",
+   "preuve": "R01",
+   "tags_cibles": "evenementiel,office",
+   "ordre": "4"
+  },
+  {
+   "id": "C05",
+   "categorie": "Savoir-faire",
+   "competence": "Gestion des aléas en temps réel",
+   "preuve": "R02",
+   "tags_cibles": "crise,office",
+   "ordre": "5"
+  },
+  {
+   "id": "C06",
+   "categorie": "Savoir-faire",
+   "competence": "Gestion budgétaire",
+   "tags_cibles": "evenementiel,office",
+   "ordre": "6"
+  },
+  {
+   "id": "C07",
+   "categorie": "Savoir-faire",
+   "competence": "Prise de parole",
+   "tags_cibles": "politique,crise",
+   "ordre": "7"
+  }
+ ]
+}
