@@ -138,6 +138,7 @@
     barre.hidden = liste.length < 2 && !S.demo;
 
     var h = [];
+    h.push('<span class="trait t1"></span><span class="trait t2"></span><span class="trait t3"></span><span class="trait t4"></span>');
     h.push('<header class="tete"><h1>' + esc(nom || "CV") + "</h1>");
     if (titre) h.push('<p class="titre">' + esc(titre) + "</p>");
     if (accroche) h.push('<p class="accroche">' + esc(accroche) + "</p>");
@@ -157,18 +158,19 @@
     var rattachees = {};
     exps.forEach(function (e) { rattachees[e.id] = true; });
 
-    if (pro.length) h.push("<h2>Expériences professionnelles</h2>" + pro.map(function (e) { return exp(e, reals); }).join(""));
-    if (asso.length) h.push("<h2>Engagements associatifs</h2>" + asso.map(function (e) { return exp(e, reals); }).join(""));
+    var droite = [], gauche = [];
+    if (pro.length) droite.push("<h2>Expériences professionnelles</h2>" + pro.map(function (e) { return exp(e, reals); }).join(""));
+    if (asso.length) droite.push("<h2>Engagements associatifs</h2>" + asso.map(function (e) { return exp(e, reals); }).join(""));
 
     var libres = reals.filter(function (r) { return !rattachees[r.exp_id]; });
-    if (libres.length) h.push("<h2>Réalisations</h2><ul class=\"faits\">" + libres.map(fait).join("") + "</ul>");
+    if (libres.length) droite.push("<h2>Réalisations</h2><ul class=\"faits\">" + libres.map(fait).join("") + "</ul>");
 
     var forms = choisir(d.formations);
-    if (forms.length) h.push("<h2>Formation</h2>" + forms.map(function (f) {
-      return '<div class="item"><div class="l1"><h3>' + esc(f.diplome) + (f.niveau ? ' <span class="ou">· ' + esc(f.niveau) + "</span>" : "") +
-        '</h3><span class="quand">' + esc(periode(f)) + "</span></div>" +
-        (f.etablissement ? '<div class="ou">' + esc(f.etablissement) + "</div>" : "") +
-        (f.description ? "<p>" + esc(f.description) + "</p>" : "") + "</div>";
+    if (forms.length) gauche.push("<h2>Formation</h2>" + forms.map(function (f) {
+      return '<div class="item"><h3>' + esc(f.diplome) + "</h3>" +
+        ((f.niveau || f.etablissement) ? '<div class="niv">' + esc([f.niveau, f.etablissement].filter(Boolean).join(" | ")) + "</div>" : "") +
+        (f.description ? "<p>" + esc(f.description) + "</p>" : "") +
+        '<span class="quand">' + esc(periode(f)) + "</span></div>";
     }).join(""));
 
     var comps = choisir(d.competences);
@@ -179,13 +181,14 @@
         if (!parCat[k]) { parCat[k] = []; groupes.push(k); }
         parCat[k].push(c);
       });
-      h.push('<h2>Compétences</h2><div class="comp">' + groupes.map(function (k) {
-        return "<div><h4>" + esc(k) + "</h4><ul>" + parCat[k].map(function (c) {
-          return "<li>" + esc(c.competence) + (c.niveau ? " · " + esc(c.niveau) : "") + "</li>";
-        }).join("") + "</ul></div>";
-      }).join("") + "</div>");
+      gauche.push('<h2>Compétences clés</h2><ul class="nuage">' + groupes.map(function (k) {
+        return (groupes.length > 1 ? '<li class="cat">' + esc(k) + "</li>" : "") + parCat[k].map(function (c, i) {
+          return '<li class="g' + (i < 2 ? 1 : i < 5 ? 2 : 3) + '">' + esc(c.competence) + (c.niveau ? " · " + esc(c.niveau) : "") + "</li>";
+        }).join("");
+      }).join("") + "</ul>");
     }
 
+    if (droite.length || gauche.length) h.push('<div class="grille"><div class="colg">' + gauche.join("") + '</div><div class="cold">' + droite.join("") + "</div></div>");
     if (!exps.length && !forms.length && !comps.length) h.push('<p class="vide">Rien à afficher pour cette version.</p>');
     h.push('<p class="pied">Version ' + esc(cible.libelle || "générale") + "</p>");
 
@@ -195,11 +198,13 @@
 
   function exp(e, reals) {
     var siens = reals.filter(function (r) { return r.exp_id === e.id; });
-    return '<div class="item"><div class="l1"><h3>' + esc(e.intitule) + '</h3><span class="quand">' + esc(periode(e)) + "</span></div>" +
-      '<div class="ou">' + esc([e.structure, e.lieu].filter(Boolean).join(" · ")) + "</div>" +
+    var asso = /associ|b[ée]n[ée]vol/i.test(e.type || "");
+    return '<div class="item' + (asso ? " asso" : "") + '"><h3>' + esc(e.intitule) + "</h3>" +
+      '<div class="ou">' + esc([e.structure, e.lieu].filter(Boolean).join(" | ")) + "</div>" +
       (e.description ? "<p>" + esc(e.description) + "</p>" : "") +
       (e.resultat_chiffre ? '<span class="chiffre">' + esc(e.resultat_chiffre) + "</span>" : "") +
-      (siens.length ? '<ul class="faits">' + siens.map(fait).join("") + "</ul>" : "") + "</div>";
+      (siens.length ? '<ul class="faits">' + siens.map(fait).join("") + "</ul>" : "") +
+      '<span class="quand">' + esc(periode(e)) + "</span></div>";
   }
 
   function fait(r) {
