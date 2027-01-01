@@ -15,6 +15,7 @@
   --corps:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--encre);font:15px/1.55 var(--corps)}
 a{color:var(--pervenche);text-underline-offset:2px}
