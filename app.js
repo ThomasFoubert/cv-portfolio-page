@@ -143,16 +143,24 @@
     if (accroche) h.push('<p class="accroche">' + esc(accroche) + "</p>");
     h.push('<span class="trait"></span></header>');
 
-    var exps = choisir(d.experiences);
+    // « Autre engagement » (colonne type) : une ligne discrète en fin de colonne, pas une expérience mise en avant
+    var toutes = choisir(d.experiences);
+    var autre = function (e) { return /autre/i.test(e.type || ""); };
+    var exps = toutes.filter(function (e) { return !autre(e); });
+    var autres = toutes.filter(autre);
     var reals = choisir(d.realisations);
     var rattachees = {};
-    exps.forEach(function (e) { rattachees[e.id] = true; });
+    toutes.forEach(function (e) { rattachees[e.id] = true; });
+    (d.experiences || []).forEach(function (e) { if (autre(e)) rattachees[e.id] = true; });
 
     // Colonne principale (2/3) : Expériences, Réalisations
     var principale = [], laterale = [];
     if (exps.length) principale.push("<h2>Expériences</h2>" + exps.map(function (e) { return exp(e, reals); }).join(""));
     var libres = reals.filter(function (r) { return !rattachees[r.exp_id]; });
     if (libres.length) principale.push('<h2>Réalisations</h2><ul class="faits">' + libres.map(fait).join("") + "</ul>");
+    if (autres.length) principale.push('<h2 class="discret">Autres engagements</h2><p class="autres">' + autres.map(function (e) {
+      return esc([e.structure, e.intitule].filter(Boolean).join(" · "));
+    }).join(" — ") + "</p>");
 
     // Colonne latérale (1/3) : Compétences, Formation, Liens
     var comps = choisir(d.competences);
